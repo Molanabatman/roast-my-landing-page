@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roast My Landing Page — AI Conversion Audit</title>
+  <meta name="description" content="Paste any URL and get a brutally honest AI conversion audit in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="flame">🔥</span>
+      <span class="brand-name">Roast My Landing Page</span>
+    </div>
+    <span class="engine-badge" id="engineBadge">connecting…</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Is your landing page <span class="grad">losing you customers?</span></h1>
+      <p class="sub">
+        Paste any URL. Get a brutally honest, AI-powered conversion audit in seconds —
+        with a score, the exact problems, and copy rewrites you can ship today.
+      </p>
+
+      <form id="auditForm" class="audit-form" autocomplete="off">
+        <input
+          id="urlInput"
+          type="text"
+          inputmode="url"
+          placeholder="yourwebsite.com"
+          aria-label="Website URL"
+          required
+        />
+        <button id="submitBtn" type="submit">
+          <span class="btn-label">Roast it</span>
+        </button>
+      </form>
+      <div class="examples">
+        Try:
+        <button class="chip" data-url="https://stripe.com">stripe.com</button>
+        <button class="chip" data-url="https://notion.so">notion.so</button>
+        <button class="chip" data-url="https://vercel.com">vercel.com</button>
+      </div>
+      <p class="error" id="errorBox" hidden></p>
+    </section>
+
+    <!-- Loading state -->
+    <section class="loading" id="loading" hidden>
+      <div class="spinner"></div>
+      <p id="loadingText">Fetching the page…</p>
+      <p class="loading-hint">Local AI can take 20–60s on first run. Worth the wait.</p>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results" hidden>
+      <div class="result-head">
+        <div class="score-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="52" />
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="score-num"><span id="scoreNum">0</span><small>/100</small></div>
+        </div>
+        <div class="verdict">
+          <div class="result-url" id="resultUrl"></div>
+          <h2 id="verdict"></h2>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+
+      <div class="rewrites" id="rewritesCard">
+        <h3>✍️ Copy rewrites</h3>
+        <div class="rewrite-grid" id="rewriteGrid"></div>
+      </div>
+
+      <div class="quick-wins" id="quickWinsCard">
+        <h3>⚡ Quick wins</h3>
+        <ul id="quickWins"></ul>
+      </div>
+
+      <h3 class="findings-title">🔍 Full audit</h3>
+      <div class="findings" id="findings"></div>
+
+      <div class="redo">
+        <button id="againBtn" type="button">Roast another page →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with FastAPI + a swappable local/cloud LLM. Free &amp; open source.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
